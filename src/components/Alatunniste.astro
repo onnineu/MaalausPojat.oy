@@ -1,0 +1,102 @@
+---
+import Tunnus from './Tunnus.astro';
+import { kartta, navigaatio, yritys } from '../data/yritys';
+---
+
+<footer class="ala">
+  <div class="kehys ristikko">
+    <div class="merkki">
+      <Tunnus />
+      <p>Maalaus- ja remonttipalvelut Joensuun seudulla vuodesta {yritys.perustettu}.</p>
+    </div>
+    <nav aria-label="Alatunnisteen linkit">
+      {navigaatio.map((n) => <a href={n.kohde}>{n.nimi}</a>)}
+    </nav>
+    <address>
+      <strong>{yritys.nimi}</strong>
+      <a href={yritys.puhelinLinkki}>{yritys.puhelin}</a>
+      <a href={`mailto:${yritys.sahkoposti}`}>{yritys.sahkoposti}</a>
+      <a href={kartta.linkki} target="_blank" rel="noopener">{yritys.katu}<br />{yritys.postinumero} {yritys.paikka}</a>
+    </address>
+  </div>
+  <div class="kehys pohja">
+    <span>© {new Date().getFullYear()} {yritys.nimi}</span>
+    <span>Y-tunnus {yritys.ytunnus}</span>
+    <span>Sivuston valokuvat ovat kuvituskuvia</span>
+    <a href="/tietosuoja/">Tietosuojaseloste</a>
+  </div>
+</footer>
+
+<style>
+  .ala {
+    --tunnus-yla: var(--pellava);
+    --tunnus-ala: #45413a;
+    background: var(--noki);
+    color: var(--liitu);
+    padding: clamp(3.5rem, 7vw, 6rem) 0 2rem;
+  }
+  .ristikko {
+    display: grid;
+    grid-template-columns: 6fr 2fr 4fr;
+    gap: 3rem var(--rako);
+  }
+  .merkki p {
+    margin: 1.25rem 0 0;
+    max-width: 30ch;
+    color: var(--harmaa-vaalea);
+  }
+  nav,
+  address {
+    display: grid;
+    gap: 0.15rem;
+    align-content: start;
+    font-style: normal;
+  }
+  nav a,
+  address a {
+    padding: 0.35rem 0;
+    text-decoration: none;
+    justify-self: start;
+  }
+  nav a:hover,
+  address a:hover {
+    text-decoration: underline;
+  }
+  address strong {
+    font-weight: 600;
+    padding: 0.35rem 0;
+  }
+  .pohja {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: 1.5rem;
+    font-size: 0.9375rem;
+    color: var(--harmaa-vaalea);
+  }
+  .pohja a {
+    margin-left: auto;
+  }
+  @media (max-width: 860px) {
+    .ristikko {
+      grid-template-columns: 1fr 1fr;
+    }
+    .merkki {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 700px) {
+    .ala {
+      padding-bottom: 6.5rem;
+    }
+    .pohja a {
+      margin-left: 0;
+    }
+  }
+  @media (max-width: 420px) {
+    .ristikko {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

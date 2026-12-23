@@ -1,0 +1,104 @@
+---
+import { Picture } from 'astro:assets';
+import iso from '../assets/kuvat/yritys-iso.jpg';
+import pieni from '../assets/kuvat/yritys-pieni.jpg';
+---
+
+<section id="yritys" class="yritys" aria-labelledby="yritys-otsikko">
+  <div class="kehys teksti">
+    <h2 id="yritys-otsikko">Hammaslahtelainen maalausliike, yli&nbsp;25&nbsp;vuoden kokemus</h2>
+    <div class="leipa">
+      <p>
+        Maalausliike Pojat Oy on perustettu vuonna 2001. Siitä lähtien olemme tehneet maalaus- ja remonttitöitä
+        Joensuun seudulla.
+      </p>
+      <p>
+        Siisti ja kestävä pinta vaatii kunnolliset pohjatyöt ja aikaa viimeistelyyn. Teemme työn huolella alusta loppuun
+        ja pidämme kiinni siitä, mitä on sovittu.
+      </p>
+      <p>Olemme paikallinen yritys, joten meihin saa yhteyden helposti. Soita tai kirjoita, niin jutellaan lisää.</p>
+    </div>
+  </div>
+  <div class="seina">
+    <div class="kehys kuvat">
+      <div class="veto iso" data-veto>
+        <Picture src={iso} formats={['avif', 'webp']} widths={[640, 960, 1440, 1920]} sizes="(max-width: 700px) 92vw, 62vw" quality={70} alt="Remonttimies viimeistelee tasoitettua seinää leveällä lastalla" />
+      </div>
+      <div class="veto pieni" data-veto>
+        <Picture src={pieni} formats={['avif', 'webp']} widths={[400, 640, 960]} sizes="(max-width: 700px) 60vw, 28vw" quality={70} alt="Käytetty tela, siveltimiä ja työkäsineet punaruskean seinän edessä" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .yritys {
+    padding-top: var(--vali);
+  }
+  .teksti {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 2rem var(--rako);
+    padding-bottom: clamp(3rem, 6vw, 6rem);
+  }
+  h2 {
+    max-width: 13em;
+  }
+  .leipa {
+    font-size: 1.1875rem;
+    max-width: 54ch;
+    padding-top: 0.4rem;
+  }
+  /* Kaksisävyinen seinä: raita kulkee kuvien takana. */
+  .seina {
+    --kohta: 46%;
+    background: linear-gradient(
+      var(--liitu) 0 var(--kohta),
+      var(--kelta) var(--kohta) calc(var(--kohta) + var(--raita)),
+      var(--pellava) calc(var(--kohta) + var(--raita))
+    );
+  }
+  .kuvat {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--rako);
+    align-items: end;
+  }
+  .iso {
+    grid-column: 1 / 9;
+  }
+  .pieni {
+    grid-column: 9 / 13;
+    margin-bottom: clamp(2rem, 7vw, 7rem);
+  }
+  .iso :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .pieni :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  @media (max-width: 960px) {
+    .teksti {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 700px) {
+    .seina {
+      --kohta: 24%;
+    }
+    .kuvat {
+      gap: 1.25rem;
+    }
+    .iso {
+      grid-column: 1 / -1;
+    }
+    .pieni {
+      grid-column: 5 / -1;
+      margin: 0;
+    }
+  }
+</style>

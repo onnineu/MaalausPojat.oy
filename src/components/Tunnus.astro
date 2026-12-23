@@ -1,0 +1,24 @@
+---
+import { yritys } from '../data/yritys';
+---
+
+<span class="tunnus">
+  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+    <path fill="var(--tunnus-yla, var(--pellava))" d="M0 0h32v17H0z"></path>
+    <path fill="var(--kelta)" d="M0 17h32v4H0z"></path>
+    <path fill="var(--tunnus-ala, var(--noki))" d="M0 21h32v11H0z"></path>
+  </svg>
+  <span>{yritys.lyhyt}</span>
+</span>
+
+<style>
+  .tunnus {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-weight: 650;
+    font-size: 1.1875rem;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+</style>

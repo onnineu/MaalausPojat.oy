@@ -1,0 +1,26 @@
+---
+import Pohja from '../layouts/Pohja.astro';
+import { yritys } from '../data/yritys';
+---
+
+<Pohja otsikko={`Sivua ei löytynyt | ${yritys.nimi}`} kuvaus="Etsimääsi sivua ei löytynyt." indeksoi={false}>
+  <div class="kehys sisus">
+    <h1>Sivua ei löytynyt</h1>
+    <p>Osoite on voinut muuttua. Etusivulta löydät palvelumme ja yhteystietomme.</p>
+    <a class="nappi nappi--kelta" href="/">Siirry etusivulle</a>
+  </div>
+</Pohja>
+
+<style>
+  .sisus {
+    padding-block: var(--vali);
+    min-height: 60vh;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 7vw, 6rem);
+  }
+  p {
+    margin: 1.5rem 0 2rem;
+    font-size: 1.1875rem;
+  }
+</style>

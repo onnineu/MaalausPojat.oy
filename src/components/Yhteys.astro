@@ -1,0 +1,257 @@
+---
+import { kartta, yritys } from '../data/yritys';
+---
+
+<section id="yhteystiedot" class="yhteys" aria-labelledby="yhteys-otsikko">
+  <div class="kehys ristikko">
+    <div class="tiedot">
+      <h2 id="yhteys-otsikko">Pyydä tarjous!</h2>
+      <p class="johdanto">
+        Kerro, mitä haluaisit maalata tai remontoida ja missä kohde sijaitsee. Voit täyttää lomakkeen, soittaa tai
+        lähettää sähköpostia.
+      </p>
+      <address>
+        <strong>{yritys.nimi}</strong>
+        <a class="iso" href={yritys.puhelinLinkki}>{yritys.puhelin}</a>
+        <a class="posti" href={`mailto:${yritys.sahkoposti}`}>{yritys.sahkoposti}</a>
+        <span>{yritys.katu}<br />{yritys.postinumero} {yritys.paikka}</span>
+      </address>
+    </div>
+
+    <form
+      id="tarjous"
+      name="tarjouspyynto"
+      method="POST"
+      action="/"
+      data-netlify="true"
+      netlify-honeypot="verkkosivu"
+      data-lomake
+      data-posti={yritys.sahkoposti}
+    >
+      <input type="hidden" name="form-name" value="tarjouspyynto" />
+      <input type="hidden" name="subject" value="Tarjouspyyntö verkkosivuilta" />
+      <p class="piilo" aria-hidden="true">
+        <label>Jätä tyhjäksi <input name="verkkosivu" tabindex="-1" autocomplete="off" /></label>
+      </p>
+      <div class="kentta">
+        <label for="nimi">Nimi</label>
+        <input id="nimi" name="nimi" autocomplete="name" required aria-describedby="nimi-virhe" />
+        <p class="virhe" id="nimi-virhe" hidden>Kirjoita nimesi.</p>
+      </div>
+      <div class="rivi">
+        <div class="kentta">
+          <label for="puhelin">Puhelinnumero</label>
+          <input id="puhelin" name="puhelin" type="tel" autocomplete="tel" aria-describedby="tapa-ohje tapa-virhe" />
+        </div>
+        <div class="kentta">
+          <label for="sahkoposti">Sähköposti</label>
+          <input id="sahkoposti" name="sahkoposti" type="email" autocomplete="email" aria-describedby="tapa-ohje tapa-virhe posti-virhe" />
+          <p class="virhe" id="posti-virhe" hidden>Tarkista sähköpostiosoite.</p>
+        </div>
+      </div>
+      <p class="ohje" id="tapa-ohje">Täytä ainakin toinen, jotta voimme vastata.</p>
+      <p class="virhe" id="tapa-virhe" hidden>Kirjoita puhelinnumero tai sähköpostiosoite.</p>
+      <div class="kentta">
+        <label for="viesti">Viesti</label>
+        <textarea id="viesti" name="viesti" rows="5" required aria-describedby="viesti-virhe"></textarea>
+        <p class="virhe" id="viesti-virhe" hidden>Kerro lyhyesti, mitä työtä tarjous koskee.</p>
+      </div>
+      <div class="lahetys">
+        <button class="nappi nappi--noki" type="submit">Lähetä tarjouspyyntö</button>
+        <p>Käytämme tietojasi vain yhteydenottoon. <a href="/tietosuoja/">Tietosuojaseloste</a></p>
+      </div>
+      <div class="tulos" role="status" data-tulos></div>
+    </form>
+  </div>
+
+  <div class="kartta" data-kartta data-upotus={kartta.upotus}>
+    <div class="kehys kartta-sisus">
+      <p><strong>{yritys.katu}</strong><br />{yritys.postinumero} {yritys.paikka}, Joensuu</p>
+      <div class="kartta-napit">
+        <button class="nappi nappi--noki" type="button" data-nayta-kartta>Näytä kartta</button>
+        <a class="nappi kartta-linkki" href={kartta.linkki} target="_blank" rel="noopener">Avaa Google Mapsissa</a>
+      </div>
+      <p class="pieni">Kartta ladataan Googlen palvelusta, kun avaat sen.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .yhteys {
+    background: var(--kelta);
+  }
+  .ristikko {
+    display: grid;
+    grid-template-columns: 6fr 6fr;
+    gap: 3.5rem clamp(2.5rem, 7vw, 8rem);
+    padding-block: var(--vali);
+  }
+  h2 {
+    font-size: clamp(3rem, 8vw, 7.5rem);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+  }
+  .johdanto {
+    font-size: 1.1875rem;
+    max-width: 44ch;
+    margin-top: 1.75rem;
+  }
+  address {
+    font-style: normal;
+    display: grid;
+    justify-items: start;
+    gap: 0.35rem;
+    margin-top: clamp(2rem, 4vw, 4rem);
+    font-size: 1.1875rem;
+  }
+  address strong {
+    font-weight: 600;
+  }
+  address a {
+    text-decoration-thickness: 2px;
+    padding: 0.2rem 0;
+  }
+  address a:hover {
+    text-decoration-thickness: 4px;
+  }
+  .iso {
+    font-size: clamp(2.25rem, 4.6vw, 4rem);
+    font-weight: 550;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .iso:hover {
+    text-decoration: underline;
+  }
+  .posti {
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+  }
+  address span {
+    margin-top: 0.75rem;
+  }
+
+  form {
+    scroll-margin-top: calc(var(--palkki) + 2rem);
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+  .rivi {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem var(--rako);
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  input,
+  textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1.125rem;
+    color: var(--noki);
+    background: var(--liitu);
+    border: 2px solid transparent;
+    border-radius: 0;
+    padding: 0.8rem 0.9rem;
+  }
+  textarea {
+    resize: vertical;
+    display: block;
+  }
+  input:focus,
+  textarea:focus {
+    outline: 0;
+    border-color: var(--noki);
+  }
+  [aria-invalid='true'] {
+    border-color: var(--virhe);
+  }
+  .ohje {
+    margin-top: -0.9rem;
+  }
+  .virhe {
+    color: #5e140a;
+    font-weight: 600;
+    margin-top: 0.4rem;
+  }
+  form > .virhe {
+    margin-top: -1.2rem;
+  }
+  .lahetys {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+  .lahetys p {
+    flex: 1 1 14rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .tulos:not(:empty) {
+    background: var(--noki);
+    color: var(--liitu);
+    padding: 1.25rem 1.4rem;
+  }
+
+  .kartta {
+    background: var(--pellava);
+  }
+  .kartta-sisus {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    padding-block: 2rem;
+  }
+  .kartta-napit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-left: auto;
+  }
+  .kartta-linkki {
+    border-color: var(--noki);
+  }
+  .kartta-linkki:hover {
+    background: var(--liitu);
+  }
+  .pieni {
+    flex-basis: 100%;
+    font-size: 0.9375rem;
+    color: #575145;
+    text-align: right;
+  }
+  .kartta :global(iframe) {
+    display: block;
+    width: 100%;
+    height: clamp(22rem, 55vh, 36rem);
+    border: 0;
+  }
+  @media (max-width: 960px) {
+    .ristikko {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 700px) {
+    .kartta-napit {
+      margin-left: 0;
+    }
+    .pieni {
+      text-align: left;
+    }
+  }
+  @media (max-width: 520px) {
+    .rivi {
+      grid-template-columns: 1fr;
+    }
+    .lahetys .nappi {
+      width: 100%;
+    }
+  }
+</style>

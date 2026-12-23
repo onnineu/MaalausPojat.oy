@@ -1,0 +1,105 @@
+---
+import { Picture } from 'astro:assets';
+import { palvelut } from '../data/palvelut';
+---
+
+<section id="palvelut" class="palvelut" aria-labelledby="palvelut-otsikko">
+  <div class="kehys">
+    <h2 id="palvelut-otsikko">Maalaukset sisällä ja&nbsp;ulkona, remontit samalta tekijältä</h2>
+  </div>
+  {
+    palvelut.map((p) => (
+      <article class={`palvelu ${p.id}`} id={p.id}>
+        <div class="veto kuva" data-veto>
+          <Picture src={p.kuva} formats={['avif', 'webp']} widths={[640, 960, 1440, 1920]} sizes="(max-width: 860px) 100vw, 62vw" quality={70} alt={p.alt} />
+        </div>
+        <div class="teksti">
+          <h3>{p.nimi}</h3>
+          {p.teksti.map((t) => <p>{t}</p>)}
+          <a class="linkki" href="#tarjous" data-viesti={p.viesti}>{p.linkki}</a>
+        </div>
+      </article>
+    ))
+  }
+</section>
+
+<style>
+  .palvelut {
+    background: var(--pellava);
+    padding: var(--vali) 0;
+  }
+  h2 {
+    max-width: 14em;
+  }
+  .palvelu {
+    --kuvasuhde: 4 / 3;
+    display: grid;
+    grid-template-columns: minmax(0, 7.6fr) minmax(0, 4.4fr);
+    margin-top: clamp(3.5rem, 8vw, 8rem);
+    align-items: end;
+  }
+  .kuva :global(img) {
+    width: 100%;
+    aspect-ratio: var(--kuvasuhde);
+    object-fit: cover;
+  }
+  .teksti {
+    padding: 0 var(--reuna) 0 clamp(1.5rem, 5vw, 5.5rem);
+  }
+  .teksti p {
+    margin-top: 1.1rem;
+    max-width: 42ch;
+  }
+  .ulkomaalaukset {
+    --kuvasuhde: 16 / 11;
+    grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr);
+    align-items: start;
+  }
+  .ulkomaalaukset .kuva {
+    order: 2;
+  }
+  .ulkomaalaukset .teksti {
+    padding: 0 clamp(1.5rem, 5vw, 5.5rem) 0 var(--reuna);
+  }
+  .remontit {
+    --kuvasuhde: 5 / 4;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    align-items: center;
+  }
+  .linkki {
+    display: inline-block;
+    margin-top: 1.6rem;
+    padding: 0.4rem 0 0.55rem;
+    font-weight: 600;
+    text-decoration: none;
+    background:
+      linear-gradient(var(--noki), var(--noki)) 0 100% / 0 3px no-repeat,
+      linear-gradient(var(--kelta), var(--kelta)) 0 100% / 100% 3px no-repeat;
+    transition: background-size 0.35s var(--veto);
+  }
+  .linkki:hover {
+    background-size:
+      100% 3px,
+      100% 3px;
+  }
+  @media (max-width: 860px) {
+    .palvelu,
+    .ulkomaalaukset,
+    .remontit {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+    .ulkomaalaukset .kuva {
+      order: 0;
+      margin-left: var(--reuna);
+    }
+    .sisamaalaukset .kuva,
+    .remontit .kuva {
+      margin-right: var(--reuna);
+    }
+    .teksti,
+    .ulkomaalaukset .teksti {
+      padding: 0 var(--reuna);
+    }
+  }
+</style>

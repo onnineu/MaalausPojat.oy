@@ -1,0 +1,196 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { galleria, omiaKuvia } from '../data/galleria';
+
+const kuvat = await Promise.all(
+  galleria.map(async (g) => {
+    const iso = await getImage({ src: g.kuva, width: Math.min(2000, g.kuva.width), format: 'webp', quality: 78 });
+    return { ...g, iso: iso.src, w: iso.attributes.width, h: iso.attributes.height };
+  }),
+);
+---
+
+<section id="kuvat" class="galleria" aria-labelledby="kuvat-otsikko">
+  <div class="kehys">
+    <div class="alku">
+      <h2 id="kuvat-otsikko">Maalausta ja remontointia kuvina</h2>
+      {!omiaKuvia && <p>Galleriassa on kuvituskuvia. Ne eivät ole yrityksen omista kohteista.</p>}
+    </div>
+    <ul>
+      {
+        kuvat.map((k, i) => (
+          <li class={k.koko}>
+            <a href={k.iso} data-suurenna={i} data-teksti={k.teksti} data-w={k.w} data-h={k.h}>
+              <Picture src={k.kuva} formats={['avif', 'webp']} widths={[400, 640, 960, 1280]} sizes="(max-width: 700px) 92vw, 50vw" quality={68} alt={k.alt} />
+              <span class="piilo">Suurenna kuva</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <dialog class="valo" data-valo aria-label="Suurennettu kuva">
+    <figure>
+      <img data-valo-kuva alt="" />
+      <figcaption data-valo-teksti></figcaption>
+    </figure>
+    <button type="button" class="sulje" data-sulje aria-label="Sulje kuva">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg>
+    </button>
+    <button type="button" class="edellinen" data-edellinen aria-label="Edellinen kuva">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"></path></svg>
+    </button>
+    <button type="button" class="seuraava" data-seuraava aria-label="Seuraava kuva">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"></path></svg>
+    </button>
+  </dialog>
+</section>
+
+<style>
+  .galleria {
+    padding: var(--vali) 0;
+  }
+  .alku {
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    gap: 1rem var(--rako);
+    align-items: end;
+    margin-bottom: clamp(2rem, 4vw, 4rem);
+  }
+  .alku p {
+    color: var(--harmaa);
+    max-width: 36ch;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: clamp(10rem, 20vw, 20rem);
+    grid-auto-flow: dense;
+    gap: clamp(0.6rem, 1.1vw, 1.1rem);
+  }
+  .levea {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .pysty {
+    grid-row: span 2;
+  }
+  .taysi {
+    grid-column: 1 / -1;
+    grid-row: span 2;
+  }
+  li a {
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  li a:focus-visible {
+    outline-color: var(--noki);
+  }
+  li :global(picture) {
+    display: block;
+    height: 100%;
+  }
+  li :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @media (hover: hover) {
+    li a:hover :global(img) {
+      transform: scale(1.035);
+    }
+  }
+  .valo {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    background: var(--noki);
+    color: var(--liitu);
+  }
+  .valo figure {
+    margin: 0;
+    height: 100%;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 1rem;
+    padding: 4.5rem clamp(1rem, 7vw, 7rem) 1.5rem;
+  }
+  .valo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .valo figcaption {
+    text-align: center;
+    min-height: 1.6em;
+  }
+  .valo button {
+    position: absolute;
+    width: 3.25rem;
+    height: 3.25rem;
+    display: grid;
+    place-items: center;
+    background: var(--noki);
+    color: inherit;
+    border: 0;
+    cursor: pointer;
+  }
+  .valo button:hover {
+    color: var(--kelta);
+  }
+  .valo svg {
+    width: 1.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+  .sulje {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+  .edellinen {
+    left: 0.75rem;
+    top: calc(50% - 1.6rem);
+  }
+  .seuraava {
+    right: 0.75rem;
+    top: calc(50% - 1.6rem);
+  }
+  @media (max-width: 860px) {
+    .alku {
+      grid-template-columns: 1fr;
+    }
+    ul {
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 44vw;
+    }
+    .levea,
+    .taysi {
+      grid-row: span 1;
+    }
+  }
+  @media (max-width: 700px) {
+    .valo figure {
+      padding: 4.5rem 0 5rem;
+    }
+    .edellinen,
+    .seuraava {
+      top: auto;
+      bottom: 0.75rem;
+    }
+    .valo figcaption {
+      padding: 0 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+import { yritys } from '../data/yritys';
+---
+
+<div class="pika" data-pika>
+  <a href={yritys.puhelinLinkki}>Soita</a>
+  <a class="kelta" href="#tarjous">Pyydä tarjous</a>
+</div>
+
+<style>
+  .pika {
+    display: none;
+  }
+  @media (max-width: 700px) {
+    .pika {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 15;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      background: var(--noki);
+      color: var(--liitu);
+      padding-bottom: env(safe-area-inset-bottom);
+      transform: translateY(110%);
+      visibility: hidden;
+      transition: transform 0.35s var(--veto), visibility 0.35s;
+    }
+    .pika.on-esilla {
+      transform: none;
+      visibility: visible;
+    }
+    a {
+      display: grid;
+      place-items: center;
+      min-height: 3.6rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .kelta {
+      background: var(--kelta);
+      color: var(--noki);
+    }
+  }
+</style>

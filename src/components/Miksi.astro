@@ -1,0 +1,142 @@
+---
+import { Picture } from 'astro:assets';
+import kuva from '../assets/kuvat/miksi.jpg';
+
+const syyt = [
+  {
+    otsikko: 'Yli 25 vuoden kokemus',
+    teksti: 'Yritys on tehnyt maalaustöitä vuodesta 2001. Kokemus auttaa valitsemaan kohteeseen sopivat työtavat.',
+    // pensseli
+    ikoni: 'M17.500 4h5v10h-5zM10 14h20v7H10zM12 21l-1.500 15h19L28 21M17 28v8M23 28v8',
+  },
+  {
+    otsikko: 'Paikallinen yritys',
+    teksti: 'Toimimme Hammaslahdesta käsin Joensuun seudulla, joten olemme lähellä ennen työtä ja sen jälkeen.',
+    // talo
+    ikoni: 'M5 19 20 6l15 13M9 16v18h22V16M17 34V23h7v11',
+  },
+  {
+    otsikko: 'Henkilökohtainen palvelu',
+    teksti: 'Sovimme työstä suoraan kanssasi ja vastaamme kysymyksiin selkeästi.',
+    // puhekupla
+    ikoni: 'M5 7h30v21H19l-8 7v-7H5zM12 14.500h16M12 20.500h10',
+  },
+  {
+    otsikko: 'Ammattitaitoinen työ',
+    teksti: 'Pohjatyöt tehdään kunnolla ja pinnat maalataan huolellisesti.',
+    // tela
+    ikoni: 'M5 6h25v10H5zM30 11h5v9H20v5M17.500 25h5v10h-5z',
+  },
+  {
+    otsikko: 'Laatu edellä',
+    teksti: 'Viimeistelemme yksityiskohdat ja jätämme jälkeemme siistin pinnan.',
+    // suorakulma
+    ikoni: 'M6 5h8v21h21v8H6zM6 11h3.500M6 17h3.500M6 23h3.500M17 34v-3.500M23 34v-3.500M29 34v-3.500',
+  },
+];
+---
+
+<section id="miksi" class="miksi" aria-labelledby="miksi-otsikko">
+  <div class="kehys ristikko">
+    <div class="veto kuva" data-veto>
+      <Picture src={kuva} formats={['avif', 'webp']} widths={[480, 720, 1080, 1440]} sizes="(max-width: 960px) 92vw, 40vw" quality={70} alt="Valkohaalarinen maalari käsittelee seinän yläosaa pitkävartisella työkalulla" />
+    </div>
+    <div>
+      <h2 id="miksi-otsikko">Miksi valita Maalausliike Pojat?</h2>
+      <ul>
+        {
+          syyt.map((s) => (
+            <li>
+              <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d={s.ikoni} /></svg>
+              <h3>{s.otsikko}</h3>
+              <p>{s.teksti}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .miksi {
+    background: var(--noki);
+    color: var(--liitu);
+    border-top: var(--raita) solid var(--kelta);
+    padding: var(--vali) 0;
+  }
+  .ristikko {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(2.5rem, 6vw, 7rem);
+  }
+  .kuva {
+    position: relative;
+    min-height: 100%;
+  }
+  .kuva :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  ul {
+    list-style: none;
+    margin: clamp(2rem, 4vw, 4rem) 0 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 0.35rem 1.25rem;
+    align-items: start;
+    padding: 1.6rem 0;
+    border-top: 1px solid rgb(245 241 232 / 0.2);
+  }
+  li:last-child {
+    padding-bottom: 0;
+  }
+  svg path {
+    fill: none;
+    stroke: var(--kelta);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  h3 {
+    font-size: 1.375rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    padding-top: 0.45rem;
+  }
+  p {
+    color: #d3cbbc;
+    padding-top: 0.45rem;
+  }
+  @media (max-width: 1200px) {
+    li {
+      grid-template-columns: 4rem 1fr;
+    }
+    svg {
+      grid-row: span 2;
+    }
+    p {
+      padding-top: 0;
+      max-width: 48ch;
+    }
+  }
+  @media (max-width: 960px) {
+    .ristikko {
+      grid-template-columns: 1fr;
+    }
+    .kuva {
+      min-height: 0;
+    }
+    .kuva :global(img) {
+      position: static;
+      height: auto;
+      aspect-ratio: 5 / 4;
+    }
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+import Pohja from '../layouts/Pohja.astro';
+import { yritys } from '../data/yritys';
+---
+
+<Pohja otsikko={`Tietosuojaseloste | ${yritys.nimi}`} kuvaus="Miten Maalausliike Pojat Oy käsittelee tarjouspyyntölomakkeella lähetettyjä henkilötietoja.">
+  <article class="kehys">
+    <h1>Tietosuojaseloste</h1>
+    <div class="teksti">
+      <h2>Rekisterinpitäjä</h2>
+      <p>
+        {yritys.nimi} (Y-tunnus {yritys.ytunnus})<br />
+        {yritys.katu}, {yritys.postinumero} {yritys.paikka}<br />
+        <a href={yritys.puhelinLinkki}>{yritys.puhelin}</a>, <a href={`mailto:${yritys.sahkoposti}`}>{yritys.sahkoposti}</a>
+      </p>
+      <h2>Mitä tietoja käsittelemme</h2>
+      <p>Käsittelemme tiedot, jotka lähetät tarjouspyyntölomakkeella: nimen, puhelinnumeron, sähköpostiosoitteen ja viestin sisällön.</p>
+      <h2>Miksi käsittelemme tietoja</h2>
+      <p>Tarvitsemme tietoja, jotta voimme vastata sinulle ja tehdä tarjouksen. Käsittely perustuu pyyntöösi eli sopimusta edeltäviin toimiin.</p>
+      <h2>Kuka tietoja käsittelee</h2>
+      <p>Tietoja käsittelee {yritys.nimi}. Lomakkeen viestit välittää sivuston tekninen palveluntarjoaja. Emme käytä tietoja markkinointiin emmekä myy niitä.</p>
+      <h2>Kuinka kauan tietoja säilytetään</h2>
+      <p>Säilytämme tietoja niin kauan kuin yhteydenoton tai siitä syntyneen toimeksiannon hoitaminen vaatii. Sen jälkeen poistamme ne, ellei laki edellytä säilyttämistä.</p>
+      <h2>Oikeutesi</h2>
+      <p>Voit pyytää nähtäväksi omat tietosi, korjata ne tai pyytää niiden poistamista. Ota yhteyttä yllä oleviin yhteystietoihin. Voit myös tehdä valituksen tietosuojavaltuutetulle.</p>
+      <h2>Evästeet ja kartta</h2>
+      <p>Sivusto ei käytä omia evästeitä eikä kävijäseurantaa. Yhteystietojen kartta ladataan Google Mapsista vasta, kun painat ”Näytä kartta”. Silloin Google voi asettaa evästeitä.</p>
+    </div>
+  </article>
+</Pohja>
+
+<style>
+  article {
+    padding-block: clamp(3rem, 7vw, 7rem) var(--vali);
+  }
+  h1 {
+    font-size: clamp(2.5rem, 7vw, 6rem);
+  }
+  .teksti {
+    max-width: 62ch;
+    margin-top: 2.5rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 2.25rem 0 0.6rem;
+  }
+</style>

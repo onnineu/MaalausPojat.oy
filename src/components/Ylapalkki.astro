@@ -1,0 +1,146 @@
+---
+import Tunnus from './Tunnus.astro';
+import { navigaatio, yritys } from '../data/yritys';
+---
+
+<header class="palkki" data-palkki>
+  <div class="kehys sisus">
+    <a class="koti" href="/" aria-label={`${yritys.nimi}, etusivulle`}><Tunnus /></a>
+    <nav class="nav" aria-label="Päävalikko">
+      {navigaatio.map((n) => <a href={n.kohde}>{n.nimi}</a>)}
+    </nav>
+    <a class="puhelin" href={yritys.puhelinLinkki}>{yritys.puhelin}</a>
+    <a class="nappi nappi--kelta tarjous" href="/#tarjous">Pyydä tarjous</a>
+    <button class="valikkonappi" type="button" aria-expanded="false" aria-controls="valikko" data-valikkonappi>
+      <span data-teksti>Valikko</span>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 8L22 8M2 16L22 16"></path></svg>
+    </button>
+  </div>
+  <div class="valikko" id="valikko" data-valikko hidden>
+    <nav class="kehys" aria-label="Mobiilivalikko">
+      {navigaatio.map((n) => <a href={n.kohde}>{n.nimi}</a>)}
+    </nav>
+    <div class="kehys valikko-ala">
+      <a href={yritys.puhelinLinkki}>{yritys.puhelin}</a>
+      <a href={`mailto:${yritys.sahkoposti}`}>{yritys.sahkoposti}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .palkki {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--liitu);
+    transition: box-shadow 0.3s;
+  }
+  .palkki.on-vieritetty {
+    box-shadow: 0 1px 0 var(--viiva);
+  }
+  .sisus {
+    display: flex;
+    align-items: center;
+    height: var(--palkki);
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+  .koti {
+    display: flex;
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .nav {
+    display: flex;
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+  .nav a,
+  .puhelin {
+    text-decoration: none;
+    padding: 0.6rem 0;
+    background: linear-gradient(var(--kelta), var(--kelta)) 0 calc(100% - 0.35rem) / 0 3px no-repeat;
+    transition: background-size 0.3s var(--veto);
+    white-space: nowrap;
+  }
+  .nav a:hover,
+  .puhelin:hover {
+    background-size: 100% 3px;
+  }
+  .puhelin {
+    font-weight: 600;
+  }
+  .valikkonappi {
+    display: none;
+    align-items: center;
+    gap: 0.6rem;
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0.7rem 0;
+    cursor: pointer;
+  }
+  .valikkonappi path {
+    stroke: currentColor;
+    stroke-width: 2.5;
+    transition: d 0.25s;
+  }
+  .valikkonappi[aria-expanded='true'] path {
+    d: path('M5 5L19 19M5 19L19 5');
+  }
+  .valikko {
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc(100dvh - var(--palkki));
+    overflow: auto;
+    background: var(--noki);
+    color: var(--liitu);
+    border-top: var(--raita) solid var(--kelta);
+    padding: 2rem 0 2.5rem;
+  }
+  .valikko:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .valikko nav {
+    display: grid;
+  }
+  .valikko nav a {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    font-weight: 550;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    padding: 0.7rem 0;
+    text-decoration: none;
+  }
+  .valikko-ala {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 1.125rem;
+  }
+  .valikko-ala a {
+    padding: 0.5rem 0;
+    justify-self: start;
+  }
+  @media (max-width: 1080px) {
+    .nav {
+      display: none;
+    }
+    .valikkonappi {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 700px) {
+    .puhelin,
+    .tarjous {
+      display: none;
+    }
+  }
+  @media (min-width: 1081px) {
+    .valikko:not([hidden]) {
+      display: none;
+    }
+  }
+</style>

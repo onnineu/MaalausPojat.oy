@@ -1,0 +1,84 @@
+---
+import '@fontsource-variable/familjen-grotesk/index.css';
+import '../styles/perus.css';
+import { getImage } from 'astro:assets';
+import fontti from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
+import heroKuva from '../assets/kuvat/hero.jpg';
+import { yritys } from '../data/yritys';
+import Ylapalkki from '../components/Ylapalkki.astro';
+import Alatunniste from '../components/Alatunniste.astro';
+
+interface Props {
+  otsikko: string;
+  kuvaus: string;
+  indeksoi?: boolean;
+  etusivu?: boolean;
+}
+const { otsikko, kuvaus, indeksoi = true, etusivu = false } = Astro.props;
+
+const osoite = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const jako = await getImage({ src: heroKuva, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const jakokuva = Astro.site ? new URL(jako.src, Astro.site).href : undefined;
+
+const rakenne = {
+  '@context': 'https://schema.org',
+  '@type': 'HousePainter',
+  name: yritys.nimi,
+  foundingDate: String(yritys.perustettu),
+  telephone: '+358503234782',
+  email: yritys.sahkoposti,
+  ...(Astro.site && { url: Astro.site.href, image: jakokuva }),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: yritys.katu,
+    postalCode: yritys.postinumero,
+    addressLocality: yritys.paikka,
+    addressRegion: 'Pohjois-Karjala',
+    addressCountry: 'FI',
+  },
+  areaServed: { '@type': 'City', name: 'Joensuu' },
+  knowsLanguage: 'fi',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Palvelut',
+    itemListElement: ['Sisämaalaukset', 'Ulkomaalaukset', 'Remontit'].map((name) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name },
+    })),
+  },
+};
+---
+
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{otsikko}</title>
+    <meta name="description" content={kuvaus} />
+    {!indeksoi && <meta name="robots" content="noindex" />}
+    {osoite && indeksoi && <link rel="canonical" href={osoite} />}
+    <meta name="theme-color" content="#f5f1e8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={fontti} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fi_FI" />
+    <meta property="og:site_name" content={yritys.nimi} />
+    <meta property="og:title" content={otsikko} />
+    <meta property="og:description" content={kuvaus} />
+    {osoite && <meta property="og:url" content={osoite} />}
+    {jakokuva && <meta property="og:image" content={jakokuva} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {etusivu && <script is:inline type="application/ld+json" set:html={JSON.stringify(rakenne)} />}
+  </head>
+  <body>
+    <a class="ohita" href="#sisalto">Siirry sisältöön</a>
+    <Ylapalkki />
+    <main id="sisalto"><slot /></main>
+    <Alatunniste />
+    <script>
+      import '../scripts/sivu.ts';
+    </script>
+  </body>
+</html>
